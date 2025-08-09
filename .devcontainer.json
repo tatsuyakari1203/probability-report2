@@ -1,0 +1,25 @@
+{
+  "name": "LaTeX Workspace",
+  "image": "tatsuyakari/latex-coder-workspace:latest",
+
+  "runArgs": ["--dns=8.8.8.8"],
+
+  // Chạy lệnh này sau khi container được tạo để fix lỗi "dubious ownership" của Git
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
+
+  "customizations": {
+    // Tùy chỉnh cho VS Code của DevPod
+    "vscode": {
+      "extensions": [
+        "James-Yu.latex-workshop",
+        "Catppuccin.catppuccin-vsc",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "workbench.colorTheme": "Catppuccin Mocha",
+        "latex-workshop.latex.autoBuild.run": "onFileChange",
+        "latex-workshop.view.pdf.viewer": "tab"
+      }
+    }
+  }
+}
